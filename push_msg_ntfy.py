@@ -18,6 +18,13 @@ MESSAGE = (
     f"Zeitpunkt: {datetime.now().strftime('%d.%m.%Y %H:%M:%S')}"
 )
 
+HEADERS = {
+    "Title": "SFG Info",
+    "Priority": "3",
+    #"Delay": "10s",
+    "Tags": "soccer"
+}
+    
 # -------------------------------
 # Push-Nachricht versenden
 # -------------------------------
@@ -26,11 +33,7 @@ try:
     response = requests.post(
         NTFY_URL,
         data=MESSAGE.encode(encoding="utf-8"),
-        headers={
-             "Title": "SFG Info",
-             "Priotity": "3",
-             "Tags": "soccer"
-        },
+        headers=HEADERS,
         timeout=30
     )
 
