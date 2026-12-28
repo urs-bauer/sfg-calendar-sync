@@ -4,7 +4,7 @@ PRODID:ics.py - http://git.io/lLljaA
 BEGIN:VEVENT
 DESCRIPTION:Liga: Herren | Kreisliga B\nHeim: SGM Sachsenheim II\nAuswärts: TSV Wiernsheim II\nOrt: In der Steingrube 1\, 74343 Sachsenheim-Großsachsenh
 DTEND:20260517T130000Z
-LOCATION:In der Steingrube 1\, 74343 Sachsenheim-Großsachsenh
+LOCATION:In der Steingrube 1\, 74343 Sachsenheim-GroßsachsenhX
 DTSTART:20260517T110000Z
 SUMMARY:[Herren | Kreisliga B] SGM Sachsenheim II - TSV Wiernsheim II
 UID:match_id_351404163
