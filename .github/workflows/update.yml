@@ -60,7 +60,6 @@ jobs:
           git add all_matches.ical
           git add all_not_steingrube.ical
           
-         
           git commit -m "Automatisches Kalenderupdate" || echo "Keine Änderungen"
 
           git push
