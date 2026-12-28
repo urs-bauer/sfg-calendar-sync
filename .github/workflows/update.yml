@@ -24,11 +24,32 @@ jobs:
       - name: Dependencies installieren
         run: pip install -r requirements.txt
 
+      # Kalenderfiles erzeugen
       - name: Kalender erzeugen
         run: |
           python sfg-fussball-de-home-steingrube.py out.ical
           python sfg-fussball-de-all-matches.py all_matches.ical
           python sfg-fussball-de-all-not-steingrube.py all_not_steingrube.ical
+
+      # Nur out.ical auf Änderungen prüfen
+      - name: out.ical auf Änderungen prüfen
+        id: changes
+        run: |
+          git add out.ical
+
+          if git diff --cached --quiet -- out.ical; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "out.ical wurde nicht verändert"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "out.ical wurde verändert"
+          fi
+
+      # Nur bei Änderungen an out.ical ausführen
+      - name: Weiterverarbeitung bei Änderungen
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python push_msg_ntfy.py
 
       - name: Änderungen committen
         run: |
@@ -39,7 +60,7 @@ jobs:
           git add all_matches.ical
           git add all_not_steingrube.ical
           
-
+         
           git commit -m "Automatisches Kalenderupdate" || echo "Keine Änderungen"
 
           git push
