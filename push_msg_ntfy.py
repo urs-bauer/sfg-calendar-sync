@@ -5,13 +5,18 @@
 import requests
 import sys
 
+from datetime import datetime
+
 # -------------------------------
 # ntfy Konfiguration
 # -------------------------------
 
 NTFY_URL = "https://ntfy.sh/sfg1931-heimspiele"
 
-MESSAGE = "Der Spielplan der Heimspiele hat sich geändert! ⚽"
+MESSAGE = (
+    "Der Spielplan der Heimspiele in der Steingrube hat sich geändert! ⚽\n"
+    f"Zeitpunkt: {datetime.now().strftime('%d.%m.%Y %H:%M:%S')}"
+)
 
 # -------------------------------
 # Push-Nachricht versenden
@@ -21,6 +26,11 @@ try:
     response = requests.post(
         NTFY_URL,
         data=MESSAGE.encode(encoding="utf-8"),
+        headers={
+             "Title": "SFG Info",
+             "Priotity": "3",
+             "Tags": "soccer"
+        },
         timeout=30
     )
 
@@ -31,4 +41,3 @@ try:
 except requests.RequestException as e:
     print(f"Fehler beim Versenden der ntfy Nachricht: {e}")
     sys.exit(1)
-
